@@ -24,7 +24,17 @@ $(document).ready(function () {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      allCertificates = await response.json();
+      const raw = await response.json();
+      // Normalise manifest field names (fileName/url/svgUrl/date) to what the gallery uses
+      allCertificates = raw.map(c => ({
+        ...c,
+        id: c.id || (c.fileName || '').replace(/\.png$/, ''),
+        filename: c.filename || (c.fileName || '').replace(/\.png$/, ''),
+        pngFile: c.pngFile || c.url,
+        svgFile: c.svgFile || c.svgUrl,
+        year: c.year || c.date,
+        category: c.category || 'certifications'
+      }));
       currentFiltered = [...allCertificates];
 
       updateCategoryCounts();
@@ -118,7 +128,7 @@ $(document).ready(function () {
           <!-- Header Tags -->
           <div class="cert-card-header">
             <span class="cert-badge-tag ${badgeClass}">
-              ${cert.badge || 'Verified Credential'}
+              ${cert.badge || ({ certifications: 'Certification', awards: 'Award & Research', leadership: 'Honor & Leadership' })[cert.category] || 'Credential'}
             </span>
             <span class="cert-year-tag">
               <i class="far fa-calendar-alt"></i> ${cert.year || cert.date}

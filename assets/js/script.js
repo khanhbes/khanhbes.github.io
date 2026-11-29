@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (menuBtn && navbar) {
     menuBtn.addEventListener("click", function () {
       menuBtn.classList.toggle("fa-times");
-      navbar.classList.toggle("nav-toggle");
+      const open = navbar.classList.toggle("nav-toggle");
+      menuBtn.setAttribute("aria-expanded", String(open));
     });
   }
 
@@ -313,28 +314,57 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   loadProjects();
 
-  // 7. Contact Form Handler with Feedback Toast
+  // 7. Contact Form — sends the message through FormSubmit (AJAX endpoint)
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
+    const statusEl = document.getElementById("form-status");
+    const contactEmail = "khanhnhim21102004@gmail.com";
+
+    const setStatus = (html, type) => {
+      if (!statusEl) return;
+      statusEl.className = "form-status" + (type ? ` is-${type}` : "");
+      statusEl.innerHTML = html;
+    };
+
+    contactForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        const firstInvalid = contactForm.querySelector(":invalid");
+        setStatus("Please fill in your name, a valid email and a message.", "error");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
       const submitBtn = contactForm.querySelector("button[type='submit']");
       const originalText = submitBtn.innerHTML;
-
       submitBtn.disabled = true;
       submitBtn.innerHTML = `Sending... <i class="fas fa-spinner fa-spin"></i>`;
+      setStatus("", "");
 
-      setTimeout(() => {
-        submitBtn.innerHTML = `Sent Successfully! <i class="fas fa-check"></i>`;
-        submitBtn.style.background = "linear-gradient(135deg, #10b981 0%, #059669 100%)";
+      try {
+        const endpoint = contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(contactForm)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) === "false") {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
         contactForm.reset();
-
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-          submitBtn.style.background = "";
-        }, 3500);
-      }, 900);
+        setStatus("Thanks! Your message has been sent — I'll get back to you soon.", "success");
+      } catch (err) {
+        console.warn("Contact form error:", err);
+        setStatus(
+          `Sorry, the message could not be sent. Please email me directly at <a href="mailto:${contactEmail}">${contactEmail}</a>.`,
+          "error"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
     });
   }
 });

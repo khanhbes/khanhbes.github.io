@@ -1,5 +1,7 @@
 [
   {
+    "id": "aptis-english-certificate",
+    "category": "certifications",
     "fileName": "aptis-english-certificate.png",
     "svgName": "aptis-english-certificate.svg",
     "url": "/assets/certificates/aptis-english-certificate.png",
@@ -12,6 +14,8 @@
     "primaryMetric": "OVERALL CEFR: B2 · 174 / 200"
   },
   {
+    "id": "best-graduation-project-award",
+    "category": "awards",
     "fileName": "best-graduation-project-award.png",
     "svgName": "best-graduation-project-award.svg",
     "url": "/assets/certificates/best-graduation-project-award.png",
@@ -24,6 +28,8 @@
     "primaryMetric": "RATING: EXCELLENCE (XUẤT SẮC)"
   },
   {
+    "id": "scientific-research-prize-2026",
+    "category": "awards",
     "fileName": "scientific-research-prize-2026.png",
     "svgName": "scientific-research-prize-2026.svg",
     "url": "/assets/certificates/scientific-research-prize-2026.png",
@@ -36,6 +42,8 @@
     "primaryMetric": "GIẢI BA CẤP TRƯỜNG · KH.NC.SV.25_56"
   },
   {
+    "id": "sinh-vien-5-tot-merit",
+    "category": "leadership",
     "fileName": "sinh-vien-5-tot-merit.png",
     "svgName": "sinh-vien-5-tot-merit.svg",
     "url": "/assets/certificates/sinh-vien-5-tot-merit.png",
@@ -48,6 +56,8 @@
     "primaryMetric": "5/5 TIÊU CHÍ: ĐẠO ĐỨC - HỌC TẬP - THỂ LỰC - TÌNH NGUYỆN - HỘI NHẬP"
   },
   {
+    "id": "mos-excel-certificate",
+    "category": "certifications",
     "fileName": "mos-excel-certificate.png",
     "svgName": "mos-excel-certificate.svg",
     "url": "/assets/certificates/mos-excel-certificate.png",
@@ -60,6 +70,8 @@
     "primaryMetric": "MICROSOFT CERTIFIED SPECIALIST"
   },
   {
+    "id": "mos-word-certificate",
+    "category": "certifications",
     "fileName": "mos-word-certificate.png",
     "svgName": "mos-word-certificate.svg",
     "url": "/assets/certificates/mos-word-certificate.png",
@@ -72,6 +84,8 @@
     "primaryMetric": "MICROSOFT CERTIFIED SPECIALIST"
   },
   {
+    "id": "mos-powerpoint-certificate",
+    "category": "certifications",
     "fileName": "mos-powerpoint-certificate.png",
     "svgName": "mos-powerpoint-certificate.svg",
     "url": "/assets/certificates/mos-powerpoint-certificate.png",
@@ -84,6 +98,8 @@
     "primaryMetric": "MICROSOFT CERTIFIED SPECIALIST"
   },
   {
+    "id": "python-specialist-certificate",
+    "category": "certifications",
     "fileName": "python-specialist-certificate.png",
     "svgName": "python-specialist-certificate.svg",
     "url": "/assets/certificates/python-specialist-certificate.png",
@@ -96,6 +112,8 @@
     "primaryMetric": "COURSE ACCREDITATION: 100% DISTINCTION"
   },
   {
+    "id": "scientific-research-emotion-ai",
+    "category": "awards",
     "fileName": "scientific-research-emotion-ai.png",
     "svgName": "scientific-research-emotion-ai.svg",
     "url": "/assets/certificates/scientific-research-emotion-ai.png",
@@ -108,6 +126,8 @@
     "primaryMetric": "NGHIÊN CỨU HOÀN THÀNH XUẤT SẮC (DEFENSE PASSED)"
   },
   {
+    "id": "national-day-commander-commendation",
+    "category": "leadership",
     "fileName": "national-day-commander-commendation.png",
     "svgName": "national-day-commander-commendation.svg",
     "url": "/assets/certificates/national-day-commander-commendation.png",
@@ -120,6 +140,8 @@
     "primaryMetric": "CHỈ HUY KHỐI TÌNH NGUYỆN · ĐOÀN A80"
   },
   {
+    "id": "youth-union-leadership-commendation",
+    "category": "leadership",
     "fileName": "youth-union-leadership-commendation.png",
     "svgName": "youth-union-leadership-commendation.svg",
     "url": "/assets/certificates/youth-union-leadership-commendation.png",
@@ -132,6 +154,8 @@
     "primaryMetric": "BÍ THƯ CHI ĐOÀN XUẤT SẮC · ĐIỂM RÈN LUYỆN 100/100"
   },
   {
+    "id": "hanoi-lotus-festival-community-cert",
+    "category": "leadership",
     "fileName": "hanoi-lotus-festival-community-cert.png",
     "svgName": "hanoi-lotus-festival-community-cert.svg",
     "url": "/assets/certificates/hanoi-lotus-festival-community-cert.png",
@@ -144,6 +168,8 @@
     "primaryMetric": "TÌNH NGUYỆN VIÊN XUẤT SẮC · ĐIỀU PHỐI SỰ KIỆN"
   },
   {
+    "id": "deep-learning-specialization",
+    "category": "certifications",
     "fileName": "deep-learning-specialization.png",
     "svgName": "deep-learning-specialization.svg",
     "url": "/assets/certificates/deep-learning-specialization.png",
@@ -156,6 +182,8 @@
     "primaryMetric": "SPECIALIZATION COMPLETED WITH HONORS"
   },
   {
+    "id": "computer-vision-yolo",
+    "category": "certifications",
     "fileName": "computer-vision-yolo.png",
     "svgName": "computer-vision-yolo.svg",
     "url": "/assets/certificates/computer-vision-yolo.png",
@@ -168,6 +196,8 @@
     "primaryMetric": "OBJECT DETECTION & SEGMENTATION AI"
   },
   {
+    "id": "flutter-dart-engineering",
+    "category": "certifications",
     "fileName": "flutter-dart-engineering.png",
     "svgName": "flutter-dart-engineering.svg",
     "url": "/assets/certificates/flutter-dart-engineering.png",

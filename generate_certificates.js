@@ -639,7 +639,19 @@ async function run() {
   }
 
   // Also create a JSON manifest of all certificates
+  const CATEGORY_BY_ID = {
+    'best-graduation-project-award': 'awards',
+    'scientific-research-prize-2026': 'awards',
+    'scientific-research-emotion-ai': 'awards',
+    'sinh-vien-5-tot-merit': 'leadership',
+    'national-day-commander-commendation': 'leadership',
+    'youth-union-leadership-commendation': 'leadership',
+    'hanoi-lotus-festival-community-cert': 'leadership'
+  };
+
   const manifest = certificates.map(c => ({
+    id: c.fileName.replace('.png', ''),
+    category: c.category || CATEGORY_BY_ID[c.fileName.replace('.png', '')] || 'certifications',
     fileName: c.fileName,
     svgName: c.fileName.replace('.png', '.svg'),
     url: `/assets/certificates/${c.fileName}`,

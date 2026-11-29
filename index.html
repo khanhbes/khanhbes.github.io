@@ -4,14 +4,46 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Phan Khanh, KhanhBes, AI researcher, Computer Vision, YOLOv12, Flutter, Mobile App Developer, Portfolio" />
-    <meta name="description" content="Welcome to Khanh's Portfolio. AI & Computer Vision Researcher and Mobile App Developer" />
-    
-    <!-- Open Graph Meta -->
-    <meta property="og:title" content="Portfolio | Khanh" />
-    <meta property="og:description" content="Welcome to Khanh's Portfolio. AI & Computer Vision Researcher and Mobile App Developer" />
-    <meta property="og:image" content="./assets/images/avatar.jpg" />
+    <title>Phan Khanh — AI &amp; Computer Vision Engineer</title>
+    <meta name="description" content="Phan Khanh (KhanhBes) — AI &amp; Computer Vision Engineer and Flutter developer in Hanoi. Projects in real-time emotion recognition, traffic violation detection and EV battery intelligence." />
+    <meta name="keywords" content="Phan Khanh, KhanhBes, AI Engineer, Computer Vision, YOLO, Flutter, Mobile App Developer, Portfolio" />
+    <meta name="author" content="Phan Khanh" />
+    <meta name="theme-color" content="#0a0d18" />
+    <link rel="canonical" href="https://khanhbes.github.io/" />
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phan Khanh — Portfolio" />
+    <meta property="og:title" content="Phan Khanh — AI &amp; Computer Vision Engineer" />
+    <meta property="og:description" content="Applied AI, computer vision and Flutter projects by Phan Khanh (KhanhBes)." />
+    <meta property="og:url" content="https://khanhbes.github.io/" />
+    <meta property="og:image" content="https://khanhbes.github.io/assets/images/avatar.jpg" />
+    <meta property="og:image:alt" content="Portrait of Phan Khanh" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Phan Khanh — AI &amp; Computer Vision Engineer" />
+    <meta name="twitter:description" content="Applied AI, computer vision and Flutter projects by Phan Khanh (KhanhBes)." />
+    <meta name="twitter:image" content="https://khanhbes.github.io/assets/images/avatar.jpg" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Phan Khanh",
+      "alternateName": "KhanhBes",
+      "url": "https://khanhbes.github.io/",
+      "image": "https://khanhbes.github.io/assets/images/avatar.jpg",
+      "jobTitle": "AI & Computer Vision Engineer",
+      "address": { "@type": "PostalAddress", "addressLocality": "Hanoi", "addressCountry": "VN" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vietnam National University - International School (VNU-IS)" },
+      "knowsAbout": ["Computer Vision", "Deep Learning", "YOLO", "Flutter", "Mobile App Development"],
+      "sameAs": [
+        "https://www.linkedin.com/in/phan-khanh-b22378290/",
+        "https://github.com/khanhbes"
+      ]
+    }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +60,8 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
     <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/images/favicon-192.png">
-    <title>Portfolio | Khanh</title>
 </head>
-<body oncontextmenu="return false">
+<body>
 
 <!-- Scroll Progress Bar -->
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -42,7 +73,7 @@
         <span>KhanhBes</span>
     </a>
 
-    <div id="menu" class="fas fa-bars"></div>
+    <button id="menu" class="fas fa-bars" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
     <nav class="navbar">
         <ul>
             <li><a class="active" href="#home">Home</a></li>
@@ -355,28 +386,36 @@
       <div class="image-box">
         <img draggable="false" src="./assets/images/contact1.png" alt="Contact Illustration">
       </div>
-      <form id="contact-form">
+      <form id="contact-form" action="https://formsubmit.co/khanhnhim21102004@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New message from khanhbes.github.io">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-group">
           <div class="field">
-            <input type="text" name="name" placeholder="Name" required>
-            <i class='fas fa-user'></i>
+            <label for="contact-name" class="sr-only">Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="Name" autocomplete="name" required>
+            <i class='fas fa-user' aria-hidden="true"></i>
           </div>
           <div class="field">
-            <input type="text" name="email" placeholder="Email" required>
-            <i class='fas fa-envelope'></i>
+            <label for="contact-email" class="sr-only">Email</label>
+            <input type="email" id="contact-email" name="email" placeholder="Email" autocomplete="email" required>
+            <i class='fas fa-envelope' aria-hidden="true"></i>
           </div>
           <div class="field">
-            <input type="text" name="phone" placeholder="Phone">
-            <i class='fas fa-phone-alt'></i>
+            <label for="contact-phone" class="sr-only">Phone (optional)</label>
+            <input type="tel" id="contact-phone" name="phone" placeholder="Phone (optional)" autocomplete="tel">
+            <i class='fas fa-phone-alt' aria-hidden="true"></i>
           </div>
           <div class="message">
-            <textarea placeholder="Message" name="message" required></textarea>
-            <i class="fas fa-comment-dots"></i>
+            <label for="contact-message" class="sr-only">Message</label>
+            <textarea id="contact-message" placeholder="Message" name="message" required></textarea>
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
           </div>
         </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         <div class="button-area">
           <button type="submit">
-            Submit <i class="fa fa-paper-plane"></i>
+            Send Message <i class="fa fa-paper-plane"></i>
           </button>
         </div>
       </form>
@@ -432,14 +471,11 @@
 <a href="#home" aria-label="Scroll to top" class="fas fa-angle-up" id="scroll-top"></a>
 
 <!-- Scripts -->
-<!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Oz492lBD88ESqK8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
 <!-- Typed.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" integrity="sha512-3J8teKpWx99Xz5k8UvK0wXlM2wB2W1rK50V2Xw3g3hE4kGk4e+g35Z63bZz44jQeL9N3XhYd1H49L1Z8p3GjGg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" integrity="sha512-3J8teBiHrSyaaRBajZyIEtpDsXdPq1gsznKWIVb5CnorQuFhjWGhWe54z8YNnHHr7MZuExb9m5kvf964HiT1Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <!-- Vanilla Tilt -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-Stfl5rU/U0mP3g12y0kF+nUqK24r0GjK6T5f2rN/hS+aFm2Bw3c1bZ6K6q0bF+zX9fP8p1b8o4==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <!-- Particles.js -->
 <script src="./assets/js/particles.min.js"></script>
