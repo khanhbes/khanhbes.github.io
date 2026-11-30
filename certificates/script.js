@@ -29,9 +29,8 @@ $(document).ready(function () {
       allCertificates = raw.map(c => ({
         ...c,
         id: c.id || (c.fileName || '').replace(/\.png$/, ''),
-        filename: c.filename || (c.fileName || '').replace(/\.png$/, ''),
-        pngFile: c.pngFile || c.url,
-        svgFile: c.svgFile || c.svgUrl,
+        filename: c.filename || c.id,
+        pngFile: c.image || c.pngFile || c.url || '',
         year: c.year || c.date,
         category: c.category || 'certifications'
       }));
@@ -61,6 +60,7 @@ $(document).ready(function () {
     const leadership = allCertificates.filter(c => c.category === 'leadership').length;
 
     $('#countAll').text(total);
+    $('#statTotal').text(total);
     $('#countCerts').text(certs);
     $('#countAwards').text(awards);
     $('#countLeadership').text(leadership);
@@ -92,6 +92,7 @@ $(document).ready(function () {
         (cert.organization && cert.organization.toLowerCase().includes(q)) ||
         (cert.credentialId && cert.credentialId.toLowerCase().includes(q)) ||
         (cert.primaryMetric && cert.primaryMetric.toLowerCase().includes(q)) ||
+        (cert.description && cert.description.toLowerCase().includes(q)) ||
         (cert.year && cert.year.toLowerCase().includes(q))
       );
 
@@ -112,15 +113,20 @@ $(document).ready(function () {
         <article class="cert-card" data-index="${index}" data-id="${cert.id}">
           <!-- Thumbnail Preview -->
           <div class="cert-card-media" onclick="window.openCertModalByIndex(${index})">
+            ${cert.pngFile ? `
             <img 
               src="${cert.pngFile}" 
               alt="${cert.title}" 
               class="cert-thumb-img" 
               loading="lazy"
-            >
+            >` : `
+            <div class="cert-thumb-placeholder">
+              <i class="${cert.icon || 'fas fa-award'}"></i>
+              <span>${cert.credentialId || cert.primaryMetric || ''}</span>
+            </div>`}
             <div class="cert-media-overlay">
               <span class="cert-overlay-action">
-                <i class="fas fa-search-plus"></i> Inspect Certificate
+                <i class="fas fa-search-plus"></i> ${cert.pngFile ? 'View Certificate' : 'View Details'}
               </span>
             </div>
           </div>
@@ -142,34 +148,36 @@ $(document).ready(function () {
               <i class="fas fa-university"></i>
               <span>${cert.organization}</span>
             </p>
-            <div class="cert-cred-id-capsule" title="Official Credential ID">
+            ${cert.credentialId ? `
+            <div class="cert-cred-id-capsule" title="Reference / credential ID">
               <i class="fas fa-fingerprint"></i>
               <span>${cert.credentialId}</span>
-            </div>
+            </div>` : ''}
           </div>
 
           <!-- Footer Actions -->
           <div class="cert-card-footer">
             <button class="btn-card-view" onclick="window.openCertModalByIndex(${index})">
-              <i class="fas fa-eye"></i> View Certificate
+              <i class="fas fa-eye"></i> ${cert.pngFile ? 'View Certificate' : 'View Details'}
             </button>
+            ${cert.verifyUrl ? `
             <a 
-              href="${cert.pngFile}" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href="${cert.verifyUrl}" 
+              ${/^https?:/.test(cert.verifyUrl) ? 'target="_blank" rel="noopener noreferrer"' : ''}
               class="btn-card-link" 
-              title="Open direct file link in new tab"
+              title="${cert.verifyLabel || 'Verify'}"
             >
               <i class="fas fa-external-link-alt"></i>
-            </a>
+            </a>` : ''}
+            ${cert.pngFile ? `
             <a 
               href="${cert.pngFile}" 
-              download="${cert.filename}.png" 
+              download="${cert.filename}.webp" 
               class="btn-card-download" 
-              title="Download Certificate PNG"
+              title="Download image"
             >
               <i class="fas fa-download"></i>
-            </a>
+            </a>` : ''}
           </div>
         </article>
       `;
@@ -228,22 +236,39 @@ $(document).ready(function () {
     $('#modalSubtitle').text(`${cert.organization} · ${cert.year || cert.date}`);
     $('#modalCategoryBadge').text((cert.badge || cert.category || 'Credential').toUpperCase());
     
-    // Image
-    $('#modalCertImage').attr('src', cert.pngFile).attr('alt', cert.title).removeClass('is-zoomed');
+    // Image (or placeholder for awards without a scanned certificate)
+    $('#modalCertImage').removeClass('is-zoomed');
+    if (cert.pngFile) {
+      $('#modalCertImage').attr('src', cert.pngFile).attr('alt', cert.title).show();
+      $('#modalImagePlaceholder').hide();
+    } else {
+      $('#modalCertImage').attr('src', '').hide();
+      $('#modalImagePlaceholder').html(`<i class="${cert.icon || 'fas fa-award'}"></i><span>${cert.primaryMetric || ''}</span>`).css('display', 'flex');
+    }
     
     // Sidebar Details
     $('#modalIssuer').text(cert.organization);
     $('#modalDate').text(cert.date || cert.year);
-    $('#modalCredId').text(cert.credentialId);
-    $('#modalMetric').text(cert.primaryMetric || 'Verified Award');
-    $('#modalDescription').text(cert.bodyText || cert.subtitle || 'Official credential certificate awarded to Phan Thanh Khanh.');
-    
-    // Paths
-    $('#modalFilePath').text(cert.pngFile);
-    $('#modalDirectLink').attr('href', cert.pngFile);
-    $('#modalDownloadBtn').attr('href', cert.pngFile).attr('download', `${cert.filename}.png`);
-    $('#modalDownloadPngBtn').attr('href', cert.pngFile).attr('download', `${cert.filename}.png`);
-    $('#modalDownloadSvgBtn').attr('href', cert.svgFile).attr('target', '_blank');
+    $('#modalCredId').text(cert.credentialId || '—');
+    $('#modalCredRow').toggle(Boolean(cert.credentialId));
+    $('#modalMetric').text(cert.primaryMetric || '');
+    $('#modalDescription').text(cert.description || cert.subtitle || '');
+    $('#modalSource').text(cert.pngFile ? 'Scanned original (personal ID numbers redacted)' : 'Listed in official school records');
+
+    // File & verification links
+    $('#modalDirectLink, #modalDownloadBtn, #modalDownloadPngBtn').toggle(Boolean(cert.pngFile));
+    $('#modalDirectLink').attr('href', cert.pngFile || '#');
+    $('#modalDownloadBtn').attr('href', cert.pngFile || '#').attr('download', `${cert.filename}.webp`);
+    $('#modalDownloadPngBtn').attr('href', cert.pngFile || '#').attr('download', `${cert.filename}.webp`);
+    if (cert.verifyUrl) {
+      $('#modalVerifyBtn').attr('href', cert.verifyUrl)
+        .attr('target', /^https?:/.test(cert.verifyUrl) ? '_blank' : null)
+        .find('span').text(cert.verifyLabel || 'Verify');
+      $('#modalVerifyBtn').show();
+    } else {
+      $('#modalVerifyBtn').hide();
+    }
+    $('#modalFileSection').toggle(Boolean(cert.pngFile || cert.verifyUrl));
 
     // Counter
     $('#modalCounter').text(`${currentModalIndex + 1} of ${currentFiltered.length}`);

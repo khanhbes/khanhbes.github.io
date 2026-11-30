@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <p class="achieve-desc">${item.description}</p>
 
         <div class="achieve-actions">
-          <a href="${item.proofUrl || 'https://www.is.vnu.edu.vn/'}" target="_blank" rel="noopener noreferrer" class="achieve-proof-btn">
+          <a href="${item.proofUrl || '/certificates/'}" ${/^https?:/.test(item.proofUrl || '') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="achieve-proof-btn">
             <i class="fas fa-external-link-alt"></i>
             <span>${item.proofLabel || 'View Proof'}</span>
           </a>
