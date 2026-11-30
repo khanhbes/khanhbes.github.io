@@ -3,13 +3,9 @@ const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
 
 const certsDir = path.join(__dirname, 'assets', 'certificates');
-const rootCertsDir = path.join(__dirname, 'certificates');
 
 if (!fs.existsSync(certsDir)) {
   fs.mkdirSync(certsDir, { recursive: true });
-}
-if (!fs.existsSync(rootCertsDir)) {
-  fs.mkdirSync(rootCertsDir, { recursive: true });
 }
 
 // Certificate definitions
@@ -619,9 +615,6 @@ async function run() {
     const svgPath = path.join(certsDir, svgFileName);
     fs.writeFileSync(svgPath, svg, 'utf8');
 
-    // Also write to root certificates/ folder
-    fs.writeFileSync(path.join(rootCertsDir, svgFileName), svg, 'utf8');
-
     // Render high-res PNG (1600x1130)
     const resvg = new Resvg(svg, {
       fitTo: {
@@ -633,7 +626,6 @@ async function run() {
 
     const pngPath = path.join(certsDir, cert.fileName);
     fs.writeFileSync(pngPath, pngBuffer);
-    fs.writeFileSync(path.join(rootCertsDir, cert.fileName), pngBuffer);
 
     console.log(`Generated: ${cert.fileName} (${pngBuffer.length} bytes) & ${svgFileName}`);
   }
@@ -665,7 +657,6 @@ async function run() {
   }));
 
   fs.writeFileSync(path.join(certsDir, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
-  fs.writeFileSync(path.join(rootCertsDir, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
   console.log('Finished generating all certificates and manifest.json successfully!');
 }

@@ -64,7 +64,7 @@
         if (!grid) return;
         grid.innerHTML = projects.map(p => `
         <article class="box tilt" data-category="${escapeHtml(p.category)}">
-          <img draggable="false" src="../assets/images/projects/${escapeHtml(p.image)}.png" alt="${escapeHtml(p.name)} preview" loading="lazy" />
+          <img draggable="false" src="../assets/images/projects/${escapeHtml(p.image)}.webp" alt="${escapeHtml(p.name)} preview" loading="lazy" />
           <div class="content">
             <div class="tag"><h3>${escapeHtml(p.name)}</h3></div>
             <div class="desc">

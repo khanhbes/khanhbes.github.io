@@ -284,7 +284,7 @@ document.addEventListener("DOMContentLoaded", function () {
       container.innerHTML = projects.map(project => `
         <div class="box tilt">
           <div class="project-img-wrapper">
-            <img draggable="false" src="./assets/images/projects/${project.image}.png" alt="${project.name}" loading="lazy" />
+            <img draggable="false" src="./assets/images/projects/${project.image}.webp" alt="${project.name}" loading="lazy" />
             ${project.badge ? `<span class="project-badge">${project.badge}</span>` : ''}
           </div>
           <div class="content">
