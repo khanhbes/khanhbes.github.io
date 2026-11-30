@@ -59,20 +59,6 @@
     "image": "/assets/certificates/five-good-merits-2023-2024.webp"
   },
   {
-    "id": "aptis-english",
-    "category": "certifications",
-    "badge": "CEFR B2",
-    "badgeColor": "indigo",
-    "title": "Aptis General · Candidate Report",
-    "organization": "British Council",
-    "date": "Test date: 20 November 2022",
-    "year": "2022",
-    "credentialId": "Candidate ref. 2882022",
-    "primaryMetric": "174 · Overall CEFR B2",
-    "description": "Listening 50/50 (C), Reading 50/50 (C), Writing 40/50 (B2), Speaking 34/50 (B1); Grammar & Vocabulary 33/50. The national ID number on the report has been redacted.",
-    "image": "/assets/certificates/aptis-candidate-report.webp"
-  },
-  {
     "id": "mos-excel-2016",
     "category": "certifications",
     "badge": "Microsoft",
@@ -87,6 +73,20 @@
     "image": "/assets/certificates/mos-excel-2016.webp",
     "verifyUrl": "https://verify.certiport.com/",
     "verifyLabel": "Verify on Certiport"
+  },
+  {
+    "id": "aptis-english",
+    "category": "certifications",
+    "badge": "CEFR B2",
+    "badgeColor": "indigo",
+    "title": "Aptis General · Candidate Report",
+    "organization": "British Council",
+    "date": "Test date: 20 November 2022",
+    "year": "2022",
+    "credentialId": "Candidate ref. 2882022",
+    "primaryMetric": "174 · Overall CEFR B2",
+    "description": "Listening 50/50 (C), Reading 50/50 (C), Writing 40/50 (B2), Speaking 34/50 (B1); Grammar & Vocabulary 33/50. The national ID number on the report has been redacted.",
+    "image": "/assets/certificates/aptis-candidate-report.webp"
   },
   {
     "id": "mos-powerpoint-2013",

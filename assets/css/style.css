@@ -449,6 +449,17 @@ header .navbar ul li a.active {
   align-items: center;
 }
 
+.home .content p.hero-lead {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 54rem;
+  margin: -1.2rem 0 1.6rem;
+  min-height: 0;
+  display: block;
+}
+
 .home .content p .typing-text {
   color: #22d3ee;
   font-weight: 700;
@@ -2120,6 +2131,79 @@ header .navbar ul li a.active {
   border: 0;
 }
 
+/* Skills grouped by area (Data Analyst layout) */
+.skills .container .row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 2rem;
+}
+
+.skill-group {
+  padding: 2.4rem;
+  border-radius: 16px;
+  background: var(--card-skills-bar);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.skill-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.6rem;
+}
+
+.skill-group h3 i {
+  color: var(--cyan-light, #38bdf8);
+  width: 2.2rem;
+  text-align: center;
+}
+
+.skill-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.skill-group li {
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  color: #e0f2fe;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.skill-group.is-secondary {
+  background: transparent;
+  border-style: dashed;
+}
+
+.skill-group.is-secondary h3,
+.skill-group.is-secondary li {
+  color: var(--text-secondary);
+}
+
+.skill-group.is-secondary li {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Highlights strip (replaces the long achievements block) */
+.achieve-stats-bar.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  max-width: 1100px;
+  margin: 0 auto 3.5rem;
+}
+
+.achieve-stats-bar.highlights-grid .stat-pill {
+  max-width: none;
+}
+
 /* ========================================================
    PART 8: FOOTER SECTION (Ultra Deep Void Contrast)
 ======================================================== */
@@ -2507,4 +2591,17 @@ header .navbar ul li a.active {
     width: 100%;
     height: 18rem;
   }
+}
+
+/* Single-button project cards (e.g. company case study without public code) */
+.work .box-container .box .btns .btn:only-child {
+  background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
+  border: 0;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+}
+
+/* Short sections should not stretch to a full screen */
+#highlights {
+  min-height: auto;
 }

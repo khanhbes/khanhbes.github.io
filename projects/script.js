@@ -21,6 +21,7 @@
     }, { passive: true });
 
     const CATEGORY_LABELS = {
+        data: 'Data Analytics',
         ai: 'AI & Computer Vision',
         mobile: 'Mobile & IoT',
         embedded: 'Embedded',
@@ -72,7 +73,7 @@
               ${p.tags && p.tags.length ? `<div class="project-tags">${p.tags.map(t => `<span class="tech-pill">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
               <div class="btns">
                 <a href="${escapeHtml(p.links.view)}" class="btn"><i class="fas fa-eye"></i> Case study</a>
-                <a href="${escapeHtml(p.links.code)}" class="btn" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-code"></i></a>
+                ${p.links.code ? `<a href="${escapeHtml(p.links.code)}" class="btn" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-code"></i></a>` : ''}
               </div>
             </div>
           </div>

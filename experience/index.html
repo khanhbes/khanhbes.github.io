@@ -12,8 +12,8 @@
     <link id='favicon' rel="shortcut icon" href="/assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
 
-    <title>Experience | Phan Nam Khanh — AI &amp; Computer Vision Engineer</title>
-    <meta name="description" content="Work and research experience of Phan Nam Khanh, AI &amp; Computer Vision Engineer in Hanoi.">
+    <title>Experience | Phan Nam Khanh — Data Analyst</title>
+    <meta name="description" content="Work, research and leadership experience of Phan Nam Khanh, Data Analyst in Hanoi.">
     <link rel="canonical" href="https://khanhbes.github.io/experience/">
 </head>
 <body>
@@ -28,13 +28,10 @@
         <div id="menu" class="fas fa-bars"></div>
         <nav class="navbar">
             <ul>
-            <li><a href="/#home">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/#about">About</a></li>
-            <li><a href="/#skills">Skills</a></li>
-            <li><a href="/#education">Education</a></li>
-            <li><a href="/#work">Work</a></li>
-            <li><a class="active" href="/#experience">Experience</a></li>
-            <li><a href="/#achievements">Achievements</a></li>
+            <li><a href="/experience/" class="active">Experience</a></li>
+            <li><a href="/projects/">Projects</a></li>
             <li><a href="/certificates/">Certificates</a></li>
             <li><a href="/#contact">Contact</a></li>
             </ul>
@@ -46,20 +43,33 @@
 <section class="experience" id="experience">
 
   <h2 class="heading"><i class="fas fa-briefcase"></i> Experience</h2>
-  <div class="quote">
-      <span>Every experience in your life is being orchestrated to teach you something you need to know to move forward.</span>
-  </div>
+  <p class="exp-intro">Data analysis at New Life Tech, student research leadership and Youth Union work at VNU – International School.</p>
 
   <div class="timeline">
 
     <div class="container left">
       <div class="content">
         <div class="tag">
-          <h2>Student Research Team Leader</h2>
+          <h2>Network Data Analyst</h2>
         </div>
         <div class="desc">
-            <h3>VNU-IS · Student Scientific Research</h3>
-            <p>09/2024 - 04/2026 | Led 2 AI research teams · Third Prize 2026</p>
+            <h3>New Life Tech · Lang Ha, O Cho Dua, Hanoi</h3>
+            <p class="exp-period">08/2026 - 11/2026 · Full-time</p>
+            <p class="exp-summary"><strong>Network anomaly detection (latency &amp; TCP retransmission)</strong> — detecting network-quality degradation across millions of server IPs from 5-minute flow data.</p>
+            <ul class="exp-points">
+              <li>Processed daily flow data from ClickHouse, splitting each IP into 288 five-minute buckets.</li>
+              <li>Designed per-IP thresholds from the IP's own P30 / P70 / P95 percentiles.</li>
+              <li>Built detectors for sudden spikes and gradual trends, tracked separately for increases and decreases.</li>
+              <li>Compared each IP with same-region peers to find IPs with an abnormally high error baseline.</li>
+              <li>Aggregated results by /24, /16 and /8 ranges to tell single-IP faults from range-wide incidents.</li>
+              <li>Built an A–D country quality score and an interactive world map.</li>
+              <li>Profiled the full pipeline and rewrote slow parts with NumPy and multiprocessing, with a verification mode that confirms results match the previous version.</li>
+            </ul>
+            <p class="exp-result"><strong>Result:</strong> daily and multi-day reports for every active server IP, with per-IP incident timelines, affected customers and impact by IP range — helping the team quickly locate the regions and network providers with problems.</p>
+            <div class="exp-stack">
+              <span>Python</span><span>Pandas</span><span>NumPy</span><span>ClickHouse</span><span>SQL</span><span>Multiprocessing</span><span>Matplotlib</span><span>HTML/JS</span><span>Linux</span>
+            </div>
+            <a class="exp-link" href="/projects/network-anomaly/">Read the case study →</a>
         </div>
       </div>
     </div>
@@ -67,11 +77,16 @@
     <div class="container right">
       <div class="content">
         <div class="tag">
-          <h2>Youth Union Branch Secretary</h2>
+          <h2>Student Research Team Leader</h2>
         </div>
         <div class="desc">
-            <h3>ICE2022A · VNU-IS Youth Union</h3>
-            <p>Standing Committee member, Engineering &amp; Technology Youth Union</p>
+            <h3>VNU-IS · Student Scientific Research</h3>
+            <p class="exp-period">09/2024 - 04/2026</p>
+            <ul class="exp-points">
+              <li>Led a team of 5 on “Multi-Class Traffic Violation Detection in Vietnam using Instance Segmentation” — Third Prize, 18th Student Research Conference (2026).</li>
+              <li>Led a team of 5 on a cross-platform emotion recognition project with YOLOv12 — completed in the 2024–2025 programme.</li>
+              <li>Collected, cleaned and labelled a 40-class traffic dataset and compared five YOLO generations on the same data.</li>
+            </ul>
         </div>
       </div>
     </div>
@@ -79,11 +94,26 @@
     <div class="container left">
       <div class="content">
         <div class="tag">
+          <h2>Youth Union Branch Secretary</h2>
+        </div>
+        <div class="desc">
+            <h3>ICE2022A · VNU-IS Youth Union</h3>
+            <ul class="exp-points">
+              <li>Branch Secretary of class ICE2022A; Standing Committee member and Head of Finance &amp; Volunteering, Engineering &amp; Technology Youth Union.</li>
+              <li>Organised and led “Exam Season Support” teams (2023–2025) and commanded the A80 National Day volunteer team (2025).</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container right">
+      <div class="content">
+        <div class="tag">
           <h2>English Tutor</h2>
         </div>
         <div class="desc">
             <h3>ETOP English Center</h3>
-            <p>2022 - 2023 | Part-time</p>
+            <p class="exp-period">2022 - 2023 · Part-time</p>
         </div>
       </div>
     </div>
@@ -107,22 +137,21 @@
   <div class="box-container">
 
       <div class="box">
-          <h3>Khanh's Portfolio</h3>
-          <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀. Connect with me over live chat!</p>
+          <h3>Phan Nam Khanh</h3>
+          <p>Data Analyst based in Hanoi, open to Data Analyst roles. The quickest way to reach me is by email or LinkedIn.</p>
       </div>
 
       <div class="box">
-          <h3>quick links</h3>
-          <a href="/#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-          <a href="/#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-          <a href="/#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-          <a href="/#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-          <a href="/#work"><i class="fas fa-chevron-circle-right"></i> work</a>
-          <a href="/#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
+          <h3>Quick Links</h3>
+          <a href="/#about"><i class="fas fa-chevron-circle-right"></i> About</a>
+          <a href="/experience/"><i class="fas fa-chevron-circle-right"></i> Experience</a>
+          <a href="/projects/"><i class="fas fa-chevron-circle-right"></i> Projects</a>
+          <a href="/#skills"><i class="fas fa-chevron-circle-right"></i> Skills</a>
+          <a href="/certificates/"><i class="fas fa-chevron-circle-right"></i> Certificates</a>
       </div>
 
       <div class="box">
-          <h3>contact info</h3>
+          <h3>Contact</h3>
           <p> <i class="fas fa-phone"></i>+84 852232174</p>
           <p> <i class="fas fa-envelope"></i>khanhnhim21102004@gmail.com</p>
           <p> <i class="fas fa-map-marked-alt"></i>Hanoi, Vietnam-10000</p>
