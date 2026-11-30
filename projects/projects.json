@@ -1,41 +1,41 @@
 [
   {
-    "name": "Real-time Emotion Recognition with YOLOv12",
-    "desc": "Real-time facial emotion recognition using YOLOv12, optimized for low latency and high accuracy on edge devices. Built with Python, PyTorch, and TensorRT.",
+    "name": "EVision — Real-time Emotion Recognition",
+    "desc": "Cross-platform facial emotion recognition with YOLOv12s (94.1% mAP50): image, video and live-camera analysis on the web, plus private on-device TensorFlow Lite inference in a Flutter Android app.",
     "image": "emotion-recognition",
     "category": "ai",
     "badge": "Computer Vision",
-    "tags": ["YOLOv12", "PyTorch", "OpenCV", "TensorRT", "Edge AI"],
+    "tags": ["YOLOv12", "PyTorch", "Flask", "TensorFlow Lite", "Flutter"],
     "links": {
-      "view": "./emotion-recognition/",
+      "view": "/projects/emotion-recognition/",
       "code": "https://github.com/khanhbes/Emotion-Recognition-YOLOv12"
     },
-    "details": "Overview:\nA real-time computer vision emotion recognition system built on YOLOv12 architecture, engineered for optimal inference speed and precision on edge systems.\n\nKey Highlights:\n- Real-time facial emotion detection with custom-trained weights achieving 94.1% mAP50.\n- Quantization & acceleration pipeline using ONNX and TensorRT/FP16 for low-latency GPU/Edge execution.\n- End-to-end streaming processing pipeline built with OpenCV and CUDA acceleration.\n\nTech Stack:\nPython, PyTorch, YOLOv12, OpenCV, ONNX, TensorRT, CUDA\n\nRepository:\nhttps://github.com/khanhbes/Emotion-Recognition-YOLOv12"
+    "details": "Overview:\nEVision detects facial emotions across web and Android, combining YOLOv12, real-time interaction and private on-device inference.\n\nKey Highlights:\n- YOLOv12s (9.26M params) reached 94.1% mAP50 / 85.1% mAP50-95, the best of five YOLO generations benchmarked on the same dataset.\n- Web app for image, video and live-camera analysis with a real-time chatbot.\n- Conversion pipeline PyTorch → ONNX → TensorFlow SavedModel → TensorFlow Lite for on-device Flutter inference.\n\nTech Stack:\nPython, PyTorch, YOLOv12, Flask, WebSocket, ONNX, TensorFlow Lite, Flutter\n\nRepository:\nhttps://github.com/khanhbes/Emotion-Recognition-YOLOv12"
   },
   {
-    "name": "AI-Driven Traffic Violation Detection System",
-    "desc": "Automated traffic surveillance detecting red-light and helmet violations using YOLOv8 + MOT with real-time push alerts to Flutter mobile clients.",
+    "name": "VNeTraffic — AI Traffic Violation Detection",
+    "desc": "Turns camera feeds into traceable violation records with YOLOv26s-seg instance segmentation and ByteTrack tracking, a FastAPI operator dashboard and a Flutter app for notifications, payment and appeals.",
     "image": "violation-detect",
     "category": "ai",
     "badge": "AI & Mobile App",
-    "tags": ["YOLOv8", "DeepSORT", "Flutter", "FastAPI", "Firebase FCM"],
+    "tags": ["YOLOv26-seg", "ByteTrack", "FastAPI", "Flutter", "Firebase"],
     "links": {
-      "view": "./violation-detect/",
+      "view": "/projects/violation-detect/",
       "code": "https://github.com/khanhbes/Violation-Detect"
     },
-    "details": "Overview:\nAutomated traffic monitoring system identifying violations (red-light breaches, missing helmets) by combining deep object detection and multi-object tracking.\n\nKey Highlights:\n- Automated spatial zone calibration to define stop lines and violation thresholds.\n- Multiple-Object Tracking (MOT) to ensure consistent vehicle tracking across continuous video streams.\n- Real-time event notifications delivered to Flutter mobile clients via Firebase Cloud Messaging.\n\nTech Stack:\nPython, YOLO, MOT / ByteTrack, OpenCV, FastAPI, Flutter, Firebase (FCM), Docker\n\nRepository:\nhttps://github.com/khanhbes/Violation-Detect"
+    "details": "Overview:\nAutomated traffic monitoring that connects instance segmentation, multi-object tracking, evidence review and citizen-facing workflows in one system.\n\nKey Highlights:\n- YOLOv26s-seg instance segmentation with ByteTrack multi-object tracking.\n- FastAPI dashboard with live camera streams over WebSocket, recorded-video analysis and evidence management.\n- Flutter app with Firebase notifications, evidence viewing, fine payment and an appeal workflow.\n\nTech Stack:\nPython, YOLOv26-seg, ByteTrack, OpenCV, FastAPI, WebSocket, Firebase (FCM), Flutter\n\nRepository:\nhttps://github.com/khanhbes/Violation-Detect"
   },
   {
-    "name": "EV Battery Health & Telemetry System",
-    "desc": "Battery analytics and telemetry monitoring application for electric two-wheelers with real-time visualization and charging state predictions in Flutter.",
+    "name": "VinFast Battery — Smart EV Battery Platform",
+    "desc": "AI-assisted mobile and IoT platform for electric motorcycles: SoC/SoH and charging-time predictions, trip tracking, an admin dashboard and safe smart charging through Shelly relay control.",
     "image": "vinfast-battery",
-    "category": "embedded",
-    "badge": "Mobile & Analytics",
-    "tags": ["Flutter", "Dart", "CAN-Bus", "C/C++", "Analytics"],
+    "category": "mobile",
+    "badge": "Mobile, AI & IoT",
+    "tags": ["Flutter", "Firebase", "Machine Learning", "IoT", "Shelly Relay"],
     "links": {
-      "view": "./vinfast-battery/",
+      "view": "/projects/vinfast-battery/",
       "code": "https://github.com/khanhbes/Vinfast-Batery"
     },
-    "details": "Overview:\nComprehensive mobile telemetry and battery analytics platform designed for electric vehicle fleet diagnostics and predictive charging.\n\nKey Highlights:\n- Embedded interface reading State of Health (SOH), State of Charge (SOC), and cell balancing data.\n- Real-time charging cycle predictions and anomaly alerting.\n- Intuitive Flutter dashboard featuring live telemetry graphs and performance diagnostics.\n\nTech Stack:\nFlutter, Dart, Embedded C/C++, MQTT/HTTP, SQLite, Python Analytics\n\nRepository:\nhttps://github.com/khanhbes/Vinfast-Batery"
+    "details": "Overview:\nAn AI-assisted mobile and IoT platform that turns battery telemetry into clear decisions for VinFast electric motorcycle riders.\n\nKey Highlights:\n- Flutter app for battery, trip and charging workflows with Firebase authentication, sync and notifications.\n- AI-assisted SoC, SoH, range and charging-time predictions with local fallback when offline.\n- Smart Charge orchestration through a Shelly relay with target cutoff, safety rules and session recovery.\n- Administration dashboard for users, vehicles, models and audit history.\n\nTech Stack:\nFlutter, Dart, Firebase, Python AI services, IoT gateway, Shelly relay\n\nRepository:\nhttps://github.com/khanhbes/Vinfast-Batery"
   }
 ]

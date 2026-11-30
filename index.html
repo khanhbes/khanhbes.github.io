@@ -4,14 +4,46 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Phan Khanh, KhanhBes, AI researcher, Computer Vision, YOLOv12, Flutter, Mobile App Developer, Portfolio" />
-    <meta name="description" content="Welcome to Khanh's Portfolio. AI & Computer Vision Researcher and Mobile App Developer" />
-    
-    <!-- Open Graph Meta -->
-    <meta property="og:title" content="Portfolio | Khanh" />
-    <meta property="og:description" content="Welcome to Khanh's Portfolio. AI & Computer Vision Researcher and Mobile App Developer" />
-    <meta property="og:image" content="./assets/images/avatar.jpg" />
+    <title>Phan Nam Khanh — AI &amp; Computer Vision Engineer</title>
+    <meta name="description" content="Phan Nam Khanh (KhanhBes) — AI &amp; Computer Vision Engineer and Flutter developer in Hanoi. Projects in real-time emotion recognition, traffic violation detection and EV battery intelligence." />
+    <meta name="keywords" content="Phan Nam Khanh, Phan Khanh, KhanhBes, AI Engineer, Computer Vision, YOLO, Flutter, Mobile App Developer, Portfolio" />
+    <meta name="author" content="Phan Nam Khanh" />
+    <meta name="theme-color" content="#0a0d18" />
+    <link rel="canonical" href="https://khanhbes.github.io/" />
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phan Nam Khanh — Portfolio" />
+    <meta property="og:title" content="Phan Nam Khanh — AI &amp; Computer Vision Engineer" />
+    <meta property="og:description" content="Applied AI, computer vision and Flutter projects by Phan Nam Khanh (KhanhBes)." />
+    <meta property="og:url" content="https://khanhbes.github.io/" />
+    <meta property="og:image" content="https://khanhbes.github.io/assets/images/avatar.jpg" />
+    <meta property="og:image:alt" content="Portrait of Phan Nam Khanh" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Phan Nam Khanh — AI &amp; Computer Vision Engineer" />
+    <meta name="twitter:description" content="Applied AI, computer vision and Flutter projects by Phan Nam Khanh (KhanhBes)." />
+    <meta name="twitter:image" content="https://khanhbes.github.io/assets/images/avatar.jpg" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Phan Nam Khanh",
+      "alternateName": ["Phan Khanh", "KhanhBes"],
+      "url": "https://khanhbes.github.io/",
+      "image": "https://khanhbes.github.io/assets/images/avatar.jpg",
+      "jobTitle": "AI & Computer Vision Engineer",
+      "address": { "@type": "PostalAddress", "addressLocality": "Hanoi", "addressCountry": "VN" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vietnam National University, Hanoi - International School (VNU-IS)" },
+      "knowsAbout": ["Computer Vision", "Deep Learning", "YOLO", "Flutter", "Mobile App Development"],
+      "sameAs": [
+        "https://www.linkedin.com/in/phan-khanh-b22378290/",
+        "https://github.com/khanhbes"
+      ]
+    }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +60,8 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
     <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/images/favicon-192.png">
-    <title>Portfolio | Khanh</title>
 </head>
-<body oncontextmenu="return false">
+<body>
 
 <!-- Scroll Progress Bar -->
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -38,11 +69,11 @@
 <!-- navbar starts -->
 <header>
     <a href="/" class="logo">
-        <img src="./assets/images/favicon.png" alt="KhanhBes Logo" class="logo-img">
+        <img src="./assets/images/favicon-192.png" alt="KhanhBes Logo" class="logo-img">
         <span>KhanhBes</span>
     </a>
 
-    <div id="menu" class="fas fa-bars"></div>
+    <button id="menu" class="fas fa-bars" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
     <nav class="navbar">
         <ul>
             <li><a class="active" href="#home">Home</a></li>
@@ -72,7 +103,7 @@
             </span>
             <span class="status-label">AI & Computer Vision Engineer</span>
         </div>
-        <h2>Hi There,<br/> I'm <span>Phan Khanh</span></h2>
+        <h2>Hi There,<br/> I'm <span>Phan Nam Khanh</span></h2>
         <p><span class="typing-text"></span></p>
         <a href="#about" class="btn"><span>About Me</span>
           <i class="fas fa-arrow-circle-down"></i>
@@ -91,7 +122,7 @@
             <div class="avatar-orbit-outer"></div>
             <div class="avatar-orbit-inner"></div>
             <div class="avatar-backdrop-blur"></div>
-            <img draggable="false" class="tilt" src="./assets/images/avatar.jpg" alt="Phan Khanh Avatar">
+            <img draggable="false" class="tilt" src="./assets/images/avatar.webp" width="700" height="1050" alt="Phan Nam Khanh Avatar">
         </div>
     </div>
 </section>
@@ -108,7 +139,7 @@
 
         <div class="image">
             <div class="about-img-frame">
-              <img draggable="false" class="tilt" src="./assets/images/personal_image.JPG" alt="Phan Khanh Personal">
+              <img draggable="false" class="tilt" src="./assets/images/personal_image.webp" width="900" height="1350" loading="lazy" alt="Phan Nam Khanh Personal">
             </div>
         </div>
         <div class="content">
@@ -139,7 +170,7 @@
             </div>
             
             <div class="resumebtn">
-                <a href="https://drive.google.com/drive/folders/1JXO6cTRJG_H2k5ZedCjqMdCKWTjsi4mF?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn"><span>Resume</span>
+                <a href="/assets/docs/Phan-Nam-Khanh-CV-EN.pdf" target="_blank" rel="noopener" class="btn"><span>Resume (PDF)</span>
                     <i class="fas fa-chevron-right"></i>
                 </a>
             </div>
@@ -176,7 +207,7 @@
 
         <div class="box tilt">
             <div class="image">
-                <img draggable="false" src="./assets/images/educat/VNUISschool.png" alt="Vietnam National University - International School | VNU-IS">
+                <img draggable="false" src="./assets/images/educat/VNUISschool.webp" loading="lazy" alt="Vietnam National University - International School | VNU-IS">
                 <span class="edu-overlay-badge"><i class="fas fa-university"></i> Higher Education</span>
             </div>
             <div class="content">
@@ -184,14 +215,14 @@
                 <p class="school-name"><i class="fas fa-school"></i> Vietnam National University - International School | VNU-IS</p>
                 <div class="edu-meta">
                   <span class="edu-period"><i class="far fa-calendar-alt"></i> 2022 - 2026</span>
-                  <span class="edu-status pursuing"><i class="fas fa-award"></i> GPA: 3.44 / 4.0 · Conduct: 100/100</span>
+                  <span class="edu-status completed"><i class="fas fa-award"></i> GPA: 3.42 / 4.0 · Very Good</span>
                 </div>
             </div>
         </div>
 
         <div class="box tilt">
             <div class="image">
-                <img draggable="false" src="./assets/images/educat/PDPschool.png" alt="Phan Dinh Phung High School">
+                <img draggable="false" src="./assets/images/educat/PDPschool.webp" loading="lazy" alt="Phan Dinh Phung High School">
                 <span class="edu-overlay-badge"><i class="fas fa-award"></i> Secondary</span>
             </div>
             <div class="content">
@@ -240,16 +271,28 @@
     <div class="container left">
       <div class="content">
         <div class="tag">
-          <h2>AI & Computer Vision Researcher</h2>
+          <h2>Student Research Team Leader</h2>
         </div>
         <div class="desc">
-            <h3>VNU-IS & Lab Research</h3>
-            <p>2023 - Present | Academic & Applied AI Engineering</p>
+            <h3>VNU-IS · Student Scientific Research</h3>
+            <p>09/2024 - 04/2026 | Led 2 AI research teams · Third Prize 2026</p>
         </div>
       </div>
     </div>
 
     <div class="container right">
+      <div class="content">
+        <div class="tag">
+          <h2>Youth Union Branch Secretary</h2>
+        </div>
+        <div class="desc">
+            <h3>ICE2022A · VNU-IS Youth Union</h3>
+            <p>Standing Committee member, Engineering &amp; Technology Youth Union</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container left">
       <div class="content">
         <div class="tag">
           <h2>English Tutor</h2>
@@ -298,8 +341,8 @@
     <div class="stat-pill">
       <i class="fas fa-user-graduate text-cyan"></i>
       <div class="stat-info">
-        <span class="stat-num">GPA 3.44</span>
-        <span class="stat-lbl">Conduct 100/100 · Youth Leader</span>
+        <span class="stat-num">GPA 3.42</span>
+        <span class="stat-lbl">Very Good · Conduct 100/100</span>
       </div>
     </div>
   </div>
@@ -353,30 +396,38 @@
   <div class="container">
     <div class="content">
       <div class="image-box">
-        <img draggable="false" src="./assets/images/contact1.png" alt="Contact Illustration">
+        <img draggable="false" src="./assets/images/contact1.webp" width="360" height="391" loading="lazy" alt="Contact Illustration">
       </div>
-      <form id="contact-form">
+      <form id="contact-form" action="https://formsubmit.co/khanhnhim21102004@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New message from khanhbes.github.io">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-group">
           <div class="field">
-            <input type="text" name="name" placeholder="Name" required>
-            <i class='fas fa-user'></i>
+            <label for="contact-name" class="sr-only">Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="Name" autocomplete="name" required>
+            <i class='fas fa-user' aria-hidden="true"></i>
           </div>
           <div class="field">
-            <input type="text" name="email" placeholder="Email" required>
-            <i class='fas fa-envelope'></i>
+            <label for="contact-email" class="sr-only">Email</label>
+            <input type="email" id="contact-email" name="email" placeholder="Email" autocomplete="email" required>
+            <i class='fas fa-envelope' aria-hidden="true"></i>
           </div>
           <div class="field">
-            <input type="text" name="phone" placeholder="Phone">
-            <i class='fas fa-phone-alt'></i>
+            <label for="contact-phone" class="sr-only">Phone (optional)</label>
+            <input type="tel" id="contact-phone" name="phone" placeholder="Phone (optional)" autocomplete="tel">
+            <i class='fas fa-phone-alt' aria-hidden="true"></i>
           </div>
           <div class="message">
-            <textarea placeholder="Message" name="message" required></textarea>
-            <i class="fas fa-comment-dots"></i>
+            <label for="contact-message" class="sr-only">Message</label>
+            <textarea id="contact-message" placeholder="Message" name="message" required></textarea>
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
           </div>
         </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         <div class="button-area">
           <button type="submit">
-            Submit <i class="fa fa-paper-plane"></i>
+            Send Message <i class="fa fa-paper-plane"></i>
           </button>
         </div>
       </form>
@@ -392,7 +443,7 @@
 
       <div class="box">
           <div class="footer-logo-wrap">
-              <img src="./assets/images/favicon.png" alt="KhanhBes Logo" class="footer-logo-img">
+              <img src="./assets/images/favicon-192.png" alt="KhanhBes Logo" class="footer-logo-img">
               <h3>Khanh's Portfolio</h3>
           </div>
           <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀. Connect with me over live chat!</p>
@@ -423,7 +474,7 @@
       </div>
   </div>
 
-  <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="https://github.com/khanhbes" target="_blank" rel="noopener noreferrer">Phan Khanh</a></h1>
+  <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="https://github.com/khanhbes" target="_blank" rel="noopener noreferrer">Phan Nam Khanh</a></h1>
 
 </section>
 <!-- footer section ends -->
@@ -432,14 +483,11 @@
 <a href="#home" aria-label="Scroll to top" class="fas fa-angle-up" id="scroll-top"></a>
 
 <!-- Scripts -->
-<!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Oz492lBD88ESqK8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
 <!-- Typed.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" integrity="sha512-3J8teKpWx99Xz5k8UvK0wXlM2wB2W1rK50V2Xw3g3hE4kGk4e+g35Z63bZz44jQeL9N3XhYd1H49L1Z8p3GjGg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" integrity="sha512-3J8teBiHrSyaaRBajZyIEtpDsXdPq1gsznKWIVb5CnorQuFhjWGhWe54z8YNnHHr7MZuExb9m5kvf964HiT1Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <!-- Vanilla Tilt -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-Stfl5rU/U0mP3g12y0kF+nUqK24r0GjK6T5f2rN/hS+aFm2Bw3c1bZ6K6q0bF+zX9fP8p1b8o4==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <!-- Particles.js -->
 <script src="./assets/js/particles.min.js"></script>

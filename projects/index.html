@@ -11,18 +11,25 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link id='favicon' rel="shortcut icon" href="/assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
-    <title>Projects | Khanh's Portfolio</title>
+    <title>Projects | Phan Nam Khanh — AI &amp; Computer Vision Engineer</title>
+    <meta name="description" content="Selected AI, computer vision and Flutter projects by Phan Nam Khanh: EVision, VNeTraffic and VinFast Battery.">
+    <link rel="canonical" href="https://khanhbes.github.io/projects/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects | Phan Nam Khanh">
+    <meta property="og:description" content="Selected AI, computer vision and Flutter projects by Phan Nam Khanh.">
+    <meta property="og:url" content="https://khanhbes.github.io/projects/">
+    <meta property="og:image" content="https://khanhbes.github.io/assets/images/projects/violation-detect.jpg">
 </head>
-<body oncontextmenu="return false">
+<body>
 
 <!-- navbar starts -->
 <header>
         <a href="/" class="logo">
-            <img src="/assets/images/favicon.png" alt="KhanhBes Logo" class="logo-img">
+            <img src="/assets/images/favicon-192.png" alt="KhanhBes Logo" class="logo-img">
             <span>KhanhBes</span>
         </a>
 
-        <div id="menu" class="fas fa-bars"></div>
+        <button id="menu" class="fas fa-bars" type="button" aria-label="Toggle navigation"></button>
         <nav class="navbar">
             <ul>
             <li><a href="/#home">Home</a></li>
@@ -32,6 +39,7 @@
             <li><a class="active" href="/#work">Work</a></li>
             <li><a href="/#experience">Experience</a></li>
             <li><a href="/#achievements">Achievements</a></li>
+            <li><a href="/certificates/">Certificates</a></li>
             <li><a href="/#contact">Contact</a></li>
             </ul>
         </nav>
@@ -43,43 +51,12 @@
 
   <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
   
-  <div id="filters" class="button-group">
-    <button class="btn is-checked" data-filter="*">All Projects</button>
+  <div id="filters" class="button-group" role="group" aria-label="Filter projects">
+    <button class="btn is-checked" type="button" data-filter="*" aria-pressed="true">All Projects</button>
   </div>
 
-  <div class="box-container">
-
-    <div class="box tilt">
-      <img src="../assets/images/projects/emotion-recognition.png" alt="Real-time Emotion Recognition" />
-      <div class="content">
-        <div class="tag">
-        <h3>Real-time Emotion Recognition</h3>
-        </div>
-        <div class="desc">
-          <p>Computer Vision system for real-time face emotion detection using YOLOv12 architecture. Optimized for edge devices with ONNX/TensorRT acceleration.</p>
-          <div class="btns">
-            <a href="https://github.com/khanhbes/Emotion-Recognition-YOLOv12" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- <div class="box tilt">
-      <img src="/assets/images/projects/agecalc.PNG" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Portfolio Website</h3>
-        </div>
-        <div class="desc">
-          <p>Personal portfolio website. Don't need much info about it, just scroll down. You're here only!</p>
-          <div class="btns">
-            <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="#" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div> -->   
-
+  <div class="box-container" id="projectsGrid">
+    <p class="projects-empty">Loading projects…</p>
   </div>
 
   <div class="backbtn">
@@ -97,20 +74,8 @@
 <!-- scroll back to top -->
 
 
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- vanilla tilt.js links -->
+<!-- vanilla tilt.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-
-<!-- isotope filter plugin cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha512-Zq2BOxyhvnRFXu0+WE6ojpZLOU2jdnqbrM1hmVdGzyeCa1DgM3X5Q4A/Is9xA1IkbUeDd7755dNNI/PzSf2Pew==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
 
 <script src="./script.js"></script>
 

@@ -5,8 +5,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Title & Description -->
-  <title>Certificates & Credentials Repository | Phan Khanh (KhanhBes)</title>
-  <meta name="description" content="Official repository of verified certificates, awards, honors, and technical credentials of Phan Khanh (KhanhBes).">
+  <title>Certificates &amp; Honors | Phan Nam Khanh</title>
+  <meta name="description" content="Scanned certificates, awards, research results and Youth Union commendations of Phan Nam Khanh (KhanhBes).">
+  <link rel="canonical" href="https://khanhbes.github.io/certificates/">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <!-- Favicon & Touch Icons -->
@@ -16,12 +17,12 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="./style.css">
 </head>
-<body oncontextmenu="return false">
+<body>
 
   <!-- Navigation Header Starts -->
   <header>
     <a href="/" class="logo">
-      <img src="/assets/images/favicon.png" alt="KhanhBes Logo" class="logo-img">
+      <img src="/assets/images/favicon-192.png" alt="KhanhBes Logo" class="logo-img">
       <span>KhanhBes</span>
     </a>
 
@@ -48,13 +49,13 @@
     <!-- Hero Banner Section -->
     <section class="cert-hero-section">
       <div class="cert-hero-badge">
-        <i class="fas fa-certificate"></i> Official Credentials Archive
+        <i class="fas fa-certificate"></i> Credentials Archive
       </div>
       <h1 class="cert-hero-title">
         Certificates & <span class="gradient-text">Honors Directory</span>
       </h1>
       <p class="cert-hero-subtitle">
-        Repository of all official certifications, university honors, scientific research awards, and leadership commendations. Click any certificate to inspect its high-resolution digital credential or access its direct file link.
+        Scans of my certificates, university awards, student research results and Youth Union commendations. Click any card to view the full document. Personal ID numbers have been redacted.
       </p>
 
       <!-- Stats Overview Counters -->
@@ -64,8 +65,8 @@
             <i class="fas fa-award"></i>
           </div>
           <div class="stat-meta">
-            <span class="stat-number">15</span>
-            <span class="stat-label">Verified Credentials</span>
+            <span class="stat-number" id="statTotal">20</span>
+            <span class="stat-label">Certificates &amp; Awards</span>
           </div>
         </div>
         <div class="cert-stat-card">
@@ -83,7 +84,7 @@
           </div>
           <div class="stat-meta">
             <span class="stat-number">3x MOS</span>
-            <span class="stat-label">Microsoft Certified Specialist</span>
+            <span class="stat-label">Microsoft Office Specialist</span>
           </div>
         </div>
         <div class="cert-stat-card">
@@ -92,7 +93,7 @@
           </div>
           <div class="stat-meta">
             <span class="stat-number">Best 2026</span>
-            <span class="stat-label">VNU-IS Capstone & Research</span>
+            <span class="stat-label">Graduation Project · VNU-IS</span>
           </div>
         </div>
       </div>
@@ -118,7 +119,7 @@
             type="text" 
             id="certSearchInput" 
             class="search-input" 
-            placeholder="Search certificates by title, issuer, credential ID (e.g. Aptis, MOS, VNU, 2026)..."
+            placeholder="Search by title, issuer or year (e.g. Aptis, MOS, research, 2025)..."
             autocomplete="off"
           >
           <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">
@@ -129,16 +130,16 @@
         <!-- Filter Category Tabs -->
         <div class="category-tabs" id="categoryTabs">
           <button class="cat-tab is-active" data-category="all">
-            <i class="fas fa-th-large"></i> All (<span id="countAll">15</span>)
+            <i class="fas fa-th-large"></i> All (<span id="countAll">20</span>)
           </button>
           <button class="cat-tab" data-category="certifications">
-            <i class="fas fa-certificate"></i> Certifications (<span id="countCerts">6</span>)
+            <i class="fas fa-certificate"></i> Certifications (<span id="countCerts">5</span>)
           </button>
           <button class="cat-tab" data-category="awards">
-            <i class="fas fa-trophy"></i> Awards & Research (<span id="countAwards">4</span>)
+            <i class="fas fa-trophy"></i> Awards &amp; Research (<span id="countAwards">4</span>)
           </button>
           <button class="cat-tab" data-category="leadership">
-            <i class="fas fa-user-shield"></i> Honors & Leadership (<span id="countLeadership">5</span>)
+            <i class="fas fa-hands-helping"></i> Youth Union &amp; Volunteering (<span id="countLeadership">11</span>)
           </button>
         </div>
       </div>
@@ -197,6 +198,7 @@
         <!-- Interactive Image Stage -->
         <div class="cert-image-stage" id="certImageStage">
           <img id="modalCertImage" src="" alt="Certificate Preview" class="modal-cert-img">
+          <div id="modalImagePlaceholder" class="modal-img-placeholder" style="display:none"></div>
         </div>
 
         <!-- Metadata Sidebar -->
@@ -206,7 +208,7 @@
             
             <div class="meta-row">
               <span class="meta-label">Issued To:</span>
-              <span class="meta-value font-semibold">Phan Thanh Khanh (KhanhBes)</span>
+              <span class="meta-value font-semibold">Phan Nam Khánh</span>
             </div>
 
             <div class="meta-row">
@@ -219,8 +221,8 @@
               <span id="modalDate" class="meta-value">2026</span>
             </div>
 
-            <div class="meta-row">
-              <span class="meta-label">Credential ID:</span>
+            <div class="meta-row" id="modalCredRow">
+              <span class="meta-label">Reference / ID:</span>
               <div class="credential-id-box">
                 <code id="modalCredId">ID-123456</code>
                 <button id="copyCredIdBtn" class="btn-copy-id" title="Copy Credential ID">
@@ -230,13 +232,13 @@
             </div>
 
             <div class="meta-row">
-              <span class="meta-label">Primary Metric:</span>
+              <span class="meta-label">Result:</span>
               <span id="modalMetric" class="meta-value text-accent font-bold">Award Distinction</span>
             </div>
 
             <div class="meta-row">
-              <span class="meta-label">Status:</span>
-              <span class="meta-status-pill"><i class="fas fa-check-circle"></i> Authenticated & Verified</span>
+              <span class="meta-label">Source:</span>
+              <span id="modalSource" class="meta-value">Scanned original</span>
             </div>
           </div>
 
@@ -245,18 +247,14 @@
             <p id="modalDescription" class="modal-description-text">Description goes here.</p>
           </div>
 
-          <div class="sidebar-section">
-            <h4 class="sidebar-heading"><i class="fas fa-folder-open"></i> File Access</h4>
-            <div class="file-path-box">
-              <span class="file-path-label">File Path:</span>
-              <code id="modalFilePath" class="file-path-code">/assets/certificates/file.png</code>
-            </div>
+          <div class="sidebar-section" id="modalFileSection">
+            <h4 class="sidebar-heading"><i class="fas fa-link"></i> Links</h4>
             <div class="file-action-buttons">
               <a id="modalDownloadPngBtn" href="#" download class="btn-file-action primary">
-                <i class="fas fa-file-image"></i> Download High-Res PNG
+                <i class="fas fa-file-image"></i> Download image
               </a>
-              <a id="modalDownloadSvgBtn" href="#" download class="btn-file-action secondary">
-                <i class="fas fa-vector-square"></i> Open Vector SVG
+              <a id="modalVerifyBtn" href="#" rel="noopener noreferrer" class="btn-file-action secondary">
+                <i class="fas fa-external-link-alt"></i> <span>Verify</span>
               </a>
             </div>
           </div>
@@ -268,7 +266,7 @@
         <button id="modalPrevBtn" class="modal-nav-btn">
           <i class="fas fa-chevron-left"></i> Previous
         </button>
-        <span id="modalCounter" class="modal-counter">1 of 15</span>
+        <span id="modalCounter" class="modal-counter"></span>
         <button id="modalNextBtn" class="modal-nav-btn">
           Next <i class="fas fa-chevron-right"></i>
         </button>
@@ -283,10 +281,10 @@
     <div class="footer-container">
       <div class="footer-brand">
         <a href="/" class="footer-logo">
-          <img src="/assets/images/favicon.png" alt="KhanhBes Logo">
+          <img src="/assets/images/favicon-192.png" alt="KhanhBes Logo">
           <span>KhanhBes Portfolio</span>
         </a>
-        <p>Phan Thanh Khanh · AI Engineer & Full-Stack Developer</p>
+        <p>Phan Nam Khanh · AI &amp; Computer Vision Engineer</p>
       </div>
       <div class="footer-links">
         <a href="/"><i class="fas fa-home"></i> Home</a>
@@ -297,7 +295,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Phan Thanh Khanh (KhanhBes). All Rights Reserved.</p>
+      <p>&copy; 2026 Phan Nam Khanh (KhanhBes). All Rights Reserved.</p>
     </div>
   </footer>
   <!-- Footer Section Ends -->

@@ -286,6 +286,9 @@ header .navbar ul li a.active {
   cursor: pointer;
   color: #ffffff;
   display: none;
+  background: none;
+  border: 0;
+  padding: 0.4rem;
 }
 
 /* ========================================================
@@ -2078,6 +2081,43 @@ header .navbar ul li a.active {
 
 .contact .button-area button:hover i {
   transform: translateX(5px) translateY(-3px);
+}
+
+.contact .button-area button:disabled {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
+}
+
+.contact .form-status {
+  min-height: 2.2rem;
+  margin: 0.4rem 0 1.4rem;
+  font-size: 1.45rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.contact .form-status.is-success { color: var(--emerald); }
+.contact .form-status.is-error { color: #fb7185; }
+.contact .form-status a { color: var(--cyan); text-decoration: underline; }
+
+.form-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ========================================================

@@ -24,7 +24,7 @@ The site is designed as a lightweight static experience: responsive across scree
 
 <div align="center">
   <a href="https://khanhbes.github.io/vinfast-battery/">
-    <img src="assets/images/projects/vinfast-battery/dashboard-overview.png" alt="VinFast Battery operations dashboard" width="900" />
+    <img src="assets/images/projects/vinfast-battery/dashboard-overview.jpg" alt="VinFast Battery operations dashboard" width="900" />
   </a>
 </div>
 
