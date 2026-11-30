@@ -81,10 +81,10 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.querySelector(".typing-text") && typeof Typed !== "undefined") {
     new Typed(".typing-text", {
       strings: [
-        "AI & Computer Vision Research",
-        "Edge AI & YOLO Architectures",
-        "Flutter & Mobile App Engineering",
-        "Data Science & Machine Learning"
+        "SQL & ClickHouse",
+        "Python · Pandas · NumPy",
+        "Anomaly Detection",
+        "Data Visualization & Reporting"
       ],
       loop: true,
       typeSpeed: 45,
@@ -106,171 +106,32 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   initTilt();
 
-  // 5. Load Skills dynamically
+  // 5. Load Skills, grouped by area
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
   async function loadSkills() {
     const container = document.getElementById("skillsContainer");
     if (!container) return;
 
     try {
       const res = await fetch("/skills.json");
-      const skills = await res.json();
+      const groups = await res.json();
 
-      container.innerHTML = skills.map(skill => `
-        <div class="bar tilt">
-          <div class="info">
-            <img src="${skill.icon}" alt="${skill.name}" loading="lazy" />
-            <span>${skill.name}</span>
-          </div>
-        </div>
+      container.innerHTML = groups.map(group => `
+        <article class="skill-group${group.secondary ? " is-secondary" : ""}">
+          <h3><i class="${escapeHtml(group.icon)}" aria-hidden="true"></i> ${escapeHtml(group.group)}</h3>
+          <ul>
+            ${group.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </article>
       `).join("");
-
-      initTilt();
     } catch (e) {
       console.warn("Could not load skills:", e);
     }
   }
   loadSkills();
-
-  // 5.5 Load Achievements dynamically with Category Filtering & View All Toggle
-  let allAchievements = [];
-  let currentAchievementFilter = "all";
-  let isShowingAllAchievements = false;
-
-  async function loadAchievements() {
-    const container = document.getElementById("achievementsContainer");
-    if (!container) return;
-
-    try {
-      const res = await fetch("/achievements.json");
-      allAchievements = await res.json();
-      renderAchievements();
-      setupAchievementFilters();
-      setupViewAllToggle();
-    } catch (e) {
-      console.warn("Could not load achievements:", e);
-    }
-  }
-
-  function renderAchievements() {
-    const container = document.getElementById("achievementsContainer");
-    const viewAllBtn = document.getElementById("viewAllCertsBtn");
-    if (!container) return;
-
-    // Filter by selected category
-    const categoryList = currentAchievementFilter === "all"
-      ? allAchievements
-      : allAchievements.filter(item => item.category === currentAchievementFilter);
-
-    // Determine what to display:
-    // If on "all" tab and not showing all, only show top featured major certificates/awards
-    let displayList = categoryList;
-    if (currentAchievementFilter === "all" && !isShowingAllAchievements) {
-      displayList = categoryList.filter(item => item.featured);
-    }
-
-    // Configure the View All button
-    if (viewAllBtn && viewAllBtn.parentElement) {
-      if (currentAchievementFilter !== "all") {
-        viewAllBtn.parentElement.style.display = "none";
-      } else {
-        viewAllBtn.parentElement.style.display = "flex";
-        if (isShowingAllAchievements) {
-          viewAllBtn.innerHTML = `
-            <i class="fas fa-compress-alt"></i>
-            <span>Show Featured Only</span>
-            <i class="fas fa-chevron-up toggle-icon"></i>
-          `;
-        } else {
-          viewAllBtn.innerHTML = `
-            <i class="fas fa-layer-group"></i>
-            <span>View All Certificates & Honors (${allAchievements.length})</span>
-            <i class="fas fa-chevron-down toggle-icon"></i>
-          `;
-        }
-      }
-    }
-
-    container.innerHTML = displayList.map(item => `
-      <div class="achieve-box tilt" data-category="${item.category}">
-        <div class="achieve-header">
-          <div class="category-pill ${item.category}">
-            <i class="${item.categoryIcon}"></i>
-            <span>${item.categoryLabel}</span>
-          </div>
-          <span class="achieve-year"><i class="far fa-calendar-alt"></i> ${item.year}</span>
-        </div>
-
-        <div class="achieve-badge-row">
-          <span class="badge-pill ${item.badgeColor || 'cyan'}">${item.badge}</span>
-        </div>
-
-        <div class="achieve-main">
-          <div class="icon-avatar">
-            <i class="${item.icon}"></i>
-          </div>
-          <div class="title-group">
-            <h3>${item.title}</h3>
-            <p class="organization"><i class="fas fa-landmark"></i> ${item.organization}</p>
-          </div>
-        </div>
-
-        ${item.highlightMetric ? `
-          <div class="metric-capsule">
-            <span class="metric-val">${item.highlightMetric}</span>
-            <span class="metric-divider">|</span>
-            <span class="metric-name">${item.metricLabel}</span>
-          </div>
-        ` : ''}
-
-        <p class="achieve-desc">${item.description}</p>
-
-        <div class="achieve-actions">
-          <a href="${item.proofUrl || '/certificates/'}" ${/^https?:/.test(item.proofUrl || '') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="achieve-proof-btn">
-            <i class="fas fa-external-link-alt"></i>
-            <span>${item.proofLabel || 'View Proof'}</span>
-          </a>
-          ${item.credentialId ? `
-            <span class="achieve-cred-id" title="${item.credentialId}">
-              <i class="fas fa-fingerprint"></i> ${item.credentialId}
-            </span>
-          ` : ''}
-        </div>
-      </div>
-    `).join("");
-
-    initTilt();
-  }
-
-  function setupAchievementFilters() {
-    const filterButtons = document.querySelectorAll(".achieve-tab");
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", function () {
-        filterButtons.forEach(b => b.classList.remove("is-active"));
-        this.classList.add("is-active");
-        currentAchievementFilter = this.getAttribute("data-filter");
-        // When user explicitly selects a specific category tab, show all in that category
-        renderAchievements();
-      });
-    });
-  }
-
-  function setupViewAllToggle() {
-    const viewAllBtn = document.getElementById("viewAllCertsBtn");
-    if (!viewAllBtn) return;
-
-    viewAllBtn.addEventListener("click", function () {
-      isShowingAllAchievements = !isShowingAllAchievements;
-      renderAchievements();
-      if (!isShowingAllAchievements) {
-        const section = document.getElementById("achievements");
-        if (section) {
-          section.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    });
-  }
-
-  loadAchievements();
 
   // 6. Load Projects dynamically
   async function loadProjects() {
@@ -300,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
               ` : ''}
               <div class="btns">
                 <a href="${project.links.view}" class="btn"><i class="fas fa-eye"></i> View</a>
-                <a href="${project.links.code}" class="btn" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-code"></i></a>
+                ${project.links.code ? `<a href="${project.links.code}" class="btn" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-code"></i></a>` : ''}
               </div>
             </div>
           </div>

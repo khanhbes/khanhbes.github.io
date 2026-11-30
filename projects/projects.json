@@ -1,11 +1,34 @@
 [
   {
+    "name": "Network Anomaly Detection — Latency & TCP Retransmission",
+    "desc": "Data Analyst work at New Life Tech: detecting network-quality degradation across millions of server IPs from 5-minute flow data, with per-IP percentile thresholds, IP-range roll-ups, A–D country scores and daily reports.",
+    "image": "network-anomaly",
+    "category": "data",
+    "badge": "Data Analytics",
+    "tags": [
+      "ClickHouse",
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "Anomaly Detection"
+    ],
+    "links": {
+      "view": "/projects/network-anomaly/"
+    }
+  },
+  {
     "name": "EVision — Real-time Emotion Recognition",
     "desc": "Cross-platform facial emotion recognition with YOLOv12s (94.1% mAP50): image, video and live-camera analysis on the web, plus private on-device TensorFlow Lite inference in a Flutter Android app.",
     "image": "emotion-recognition",
     "category": "ai",
     "badge": "Computer Vision",
-    "tags": ["YOLOv12", "PyTorch", "Flask", "TensorFlow Lite", "Flutter"],
+    "tags": [
+      "YOLOv12",
+      "PyTorch",
+      "Flask",
+      "TensorFlow Lite",
+      "Flutter"
+    ],
     "links": {
       "view": "/projects/emotion-recognition/",
       "code": "https://github.com/khanhbes/Emotion-Recognition-YOLOv12"
@@ -18,7 +41,13 @@
     "image": "violation-detect",
     "category": "ai",
     "badge": "AI & Mobile App",
-    "tags": ["YOLOv26-seg", "ByteTrack", "FastAPI", "Flutter", "Firebase"],
+    "tags": [
+      "YOLOv26-seg",
+      "ByteTrack",
+      "FastAPI",
+      "Flutter",
+      "Firebase"
+    ],
     "links": {
       "view": "/projects/violation-detect/",
       "code": "https://github.com/khanhbes/Violation-Detect"
@@ -31,7 +60,13 @@
     "image": "vinfast-battery",
     "category": "mobile",
     "badge": "Mobile, AI & IoT",
-    "tags": ["Flutter", "Firebase", "Machine Learning", "IoT", "Shelly Relay"],
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "Machine Learning",
+      "IoT",
+      "Shelly Relay"
+    ],
     "links": {
       "view": "/projects/vinfast-battery/",
       "code": "https://github.com/khanhbes/Vinfast-Batery"
